@@ -36,10 +36,16 @@ public class BasicGameApp implements Runnable {
 	public JFrame frame;
 	public Canvas canvas;
    public JPanel panel;
+   public Fish fish;
+   public Shark shark;
+   public Bubble bubble;
+
    
 	public BufferStrategy bufferStrategy;
 	public Image FishPic;
+	public Image SharkPic;
 	public Image SeaPic;
+	public Image BubblePic;
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 
@@ -64,8 +70,12 @@ public class BasicGameApp implements Runnable {
       //variable and objects
       //create (construct) the objects needed for the game and load up 
 		FishPic = Toolkit.getDefaultToolkit().getImage("Fish.png"); //load the picture
+		SharkPic = Toolkit.getDefaultToolkit().getImage("Shark.png"); //load the picture
+		BubblePic = Toolkit.getDefaultToolkit().getImage("Bubble.png"); //load the picture
 		SeaPic = Toolkit.getDefaultToolkit().getImage("Sea.png"); //load the picture
-
+		fish = new Fish(10,20);
+		shark = new Shark(40,50);
+		bubble = new Bubble (30,45);
 
 
 	}// BasicGameApp()
@@ -93,9 +103,14 @@ public class BasicGameApp implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
-Fish.move ();	}
-	
-   //Pauses or sleeps the computer for the amount specified in milliseconds
+fish.move ();
+		shark.move();
+		bubble.move();
+
+	}
+
+
+	//Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
    		//sleep
 			try {
@@ -142,7 +157,10 @@ Fish.move ();	}
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
       //draw the image of the astronaut
-		g.drawImage(FishPic, Fish.ypos, Fish.xpos, Fish.width, Fish.height, null);
+		g.drawImage(SeaPic, 0,0, WIDTH, HEIGHT, null);
+		g.drawImage(FishPic, fish.xpos, fish.ypos, fish.width, fish.height, null);
+		g.drawImage(SharkPic, shark.xpos, shark.ypos,shark.width, shark.height, null);
+		g.drawImage(BubblePic, bubble.xpos, bubble.ypos,bubble.width, bubble.height, null);
 
 		g.dispose();
 

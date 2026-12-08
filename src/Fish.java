@@ -28,8 +28,8 @@ public class Fish {
         ypos = pYpos;
         dx =1;
         dy =0;
-        width = 60;
-        height = 60;
+        width = 190;
+        height = 110;
         isAlive = true;
  
     } // constructor
