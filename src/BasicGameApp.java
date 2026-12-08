@@ -38,11 +38,11 @@ public class BasicGameApp implements Runnable {
    public JPanel panel;
    
 	public BufferStrategy bufferStrategy;
-	public Image astroPic;
-
+	public Image FishPic;
+	public Image SeaPic;
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
-	private Fish astro;
+
 
 
    // Main method definition
@@ -63,10 +63,8 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		Fish = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
-		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
-		galaxyPic = Toolkit.getDefaultToolkit().getImage("galaxy.png"); //load the picture
-		astroidPic = Toolkit.getDefaultToolkit().getImage("astroid pic.png"); //load the picture
+		FishPic = Toolkit.getDefaultToolkit().getImage("Fish.png"); //load the picture
+		SeaPic = Toolkit.getDefaultToolkit().getImage("Sea.png"); //load the picture
 
 
 
@@ -95,9 +93,7 @@ public class BasicGameApp implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
-		astro.move();
-
-	}
+Fish.move ();	}
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
@@ -146,7 +142,7 @@ public class BasicGameApp implements Runnable {
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
       //draw the image of the astronaut
-		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
+		g.drawImage(FishPic, Fish.ypos, Fish.xpos, Fish.width, Fish.height, null);
 
 		g.dispose();
 
