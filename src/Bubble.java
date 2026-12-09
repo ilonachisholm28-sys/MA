@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Created by chales on 11/6/2017.
  */
@@ -12,7 +14,9 @@ public class Bubble {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public boolean isAlive;
+    public Rectangle hitbox;
+    //a boolean to denote if the hero is alive or dead.
 
 
     // METHOD DEFINITION SECTION
@@ -31,6 +35,7 @@ public class Bubble {
         width = 80;
         height = 80;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     } // constructor
 

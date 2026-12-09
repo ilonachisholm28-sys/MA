@@ -46,7 +46,9 @@ public class BasicGameApp implements Runnable {
 	public Image SharkPic;
 	public Image SeaPic;
 	public Image BubblePic;
-   //Declare the objects used in the program
+	public int RandDy;
+
+	//Declare the objects used in the program
    //These are things that are made up of more than one variable type
 
 
@@ -77,6 +79,12 @@ public class BasicGameApp implements Runnable {
 		shark = new Shark(40,50);
 		bubble = new Bubble (30,45);
 
+		System.out.println(fish.dx);
+		fish.dx=5;
+		RandDy = (int) (Math.random() * 10) +1;
+		bubble.dy = RandDy;
+		fish = new Fish(200, 500);
+		shark.dy = RandDy;
 
 	}// BasicGameApp()
 
@@ -106,10 +114,28 @@ public class BasicGameApp implements Runnable {
 fish.move ();
 		shark.move();
 		bubble.move();
+		crashing();
 
 	}
+	public void crashing() {
+		if (fish.hitbox.intersects(bubble.hitbox) && fish.isCrashing == true && bubble.isAlive == true) {
+			System.out.println("crash");
+			System.out.println(fish.isCrashing);
 
 
+			bubble.isAlive = true;
+			fish.dx = -fish.dx;  //makes it bounce off eachother
+			bubble.dx = -bubble.dx; //makes it bounce of eachother
+			fish.dy = -bubble.dy;  //makes it bounce off eachother
+			bubble.dy = -bubble.dy;
+			//make them bigger
+			fish.height = fish.height + 5;
+			//make another one appear
+		}	fish.isCrashing = true;if (!fish.hitbox.intersects(bubble.hitbox)) {//are astro and astro2 not touching
+			fish.isCrashing = true;
+
+		}
+	}
 	//Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
    		//sleep

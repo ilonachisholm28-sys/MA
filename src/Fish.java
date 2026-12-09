@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Created by chales on 11/6/2017.
  */
@@ -12,7 +14,10 @@ public class Fish {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public boolean isAlive;
+    public boolean isCrashing;
+    public Rectangle hitbox;
+    //a boolean to denote if the hero is alive or dead.
 
 
     // METHOD DEFINITION SECTION
@@ -31,7 +36,10 @@ public class Fish {
         width = 190;
         height = 110;
         isAlive = true;
- 
+        hitbox = new Rectangle(xpos, ypos, width, height);
+        isCrashing = false;
+
+
     } // constructor
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
