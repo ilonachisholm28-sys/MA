@@ -36,8 +36,25 @@ public class Shark {
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
-        xpos = xpos + dx;
-        ypos = ypos + dy;
+        wrap();
+    }
+    xpos = xpos + dx;
+    ypos = ypos + dy;
+    }
+    public void wrap() {
+        if (xpos > 1000 ) {// RIGHT WALL
+            xpos = 0;
+        }
+        if (xpos < 0 ) {// LEFT WALL
+            xpos = 1000;
+        }
+        if (ypos > 700 ) {// BOTTOM WALL
+
+            ypos=0;
+        }
+        if (ypos < 0 ) {// TOP WALL
+
+            ypos=700;
+        }
 
     }
-}

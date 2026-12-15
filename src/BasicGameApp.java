@@ -114,6 +114,7 @@ public class BasicGameApp implements Runnable {
         shark.move();
         bubble.move();
         crashing();
+        wrap ();
 
     }
 
