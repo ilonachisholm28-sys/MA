@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Created by chales on 11/6/2017.
  */
@@ -13,7 +15,7 @@ public class Shark {
     public int width;
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
-
+    public Rectangle hitbox;
 
     // METHOD DEFINITION SECTION
 
@@ -31,15 +33,19 @@ public class Shark {
         width = 344;
         height = 177;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
+
 
     } // constructor
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
         wrap();
-    }
+
     xpos = xpos + dx;
     ypos = ypos + dy;
+        hitbox = new Rectangle(xpos, ypos, width, height);
+
     }
     public void wrap() {
         if (xpos > 1000 ) {// RIGHT WALL
@@ -57,4 +63,4 @@ public class Shark {
             ypos=700;
         }
 
-    }
+    }}

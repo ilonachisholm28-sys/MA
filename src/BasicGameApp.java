@@ -114,13 +114,13 @@ public class BasicGameApp implements Runnable {
         shark.move();
         bubble.move();
         crashing();
-        wrap ();
 
     }
 
     public void crashing() {
 		if (fish.hitbox.intersects(bubble.hitbox) && fish.isCrashing == false /*&& bubble.isAlive == true*/) {
-			System.out.println("crash");
+
+                System.out.println("crash");
 			System.out.println(fish.isCrashing);
 
 
@@ -130,11 +130,25 @@ public class BasicGameApp implements Runnable {
 			fish.dy = -bubble.dy;  //makes it bounce off eachother
 			bubble.dy = -bubble.dy;
 			//make them bigger
-			fish.height = fish.height + 5;
+			fish.height = fish.height + 50;
 			//make another one appear
 
 			fish.isCrashing = true;
-		}
+            if(fish.xpos > 1000-fish.width) {
+
+                fish.xpos = 1000-fish.width-1;
+            }
+            if(fish.ypos > 700 - fish.height) {
+
+                fish.ypos = 700-fish.height-1;
+            }
+if (fish.height > 500){
+    fish.height = 500;
+            fish.width = 500;
+
+            }
+
+            }
         if (!fish.hitbox.intersects(bubble.hitbox)) {//are astro and astro2 not touching
             fish.isCrashing = false;
 
@@ -193,6 +207,8 @@ public class BasicGameApp implements Runnable {
         g.drawImage(SharkPic, shark.xpos, shark.ypos, shark.width, shark.height, null);
         g.drawImage(BubblePic, bubble.xpos, bubble.ypos, bubble.width, bubble.height, null);
 //g.drawRect(bubble.hitbox.x, bubble.hitbox.y, bubble.hitbox.width, bubble.hitbox.height);
+       // g.drawRect(fish.hitbox.x, fish.hitbox.y, fish.hitbox.width, fish.hitbox.height);
+
         g.dispose();
 
         bufferStrategy.show();

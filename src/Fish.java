@@ -48,7 +48,8 @@ public class Fish {
 
         xpos = xpos + dx;
         ypos = ypos + dy;
- 
+        hitbox = new Rectangle(xpos, ypos, width, height);
+
     }
     public void bounce() {
         if (xpos > 1000 - width) {
