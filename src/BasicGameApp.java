@@ -29,9 +29,10 @@ public class BasicGameApp implements Runnable {
     //Declare the variables used in the program
     //You can set their initial values too
 
-    //Sets the width and height of the program window
+
     final int WIDTH = 1000;
     final int HEIGHT = 700;
+    //Above sets the width and height of the program window
 
     //Declare the variables needed for the graphics
     public JFrame frame;
@@ -75,9 +76,9 @@ public class BasicGameApp implements Runnable {
         SharkPic = Toolkit.getDefaultToolkit().getImage("Shark.png"); //load the picture
         BubblePic = Toolkit.getDefaultToolkit().getImage("Bubble.png"); //load the picture
         SeaPic = Toolkit.getDefaultToolkit().getImage("Sea.png"); //load the picture
-        fish = new Fish(10, 20);
-        shark = new Shark(40, 50);
-        bubble = new Bubble(30, 45);
+        fish = new Fish(10, 20); //where the fish begins
+        shark = new Shark(40, 50);//where the shark begins
+        bubble = new Bubble(30, 45);//where the bubble begins
 
         System.out.println(fish.dx);
         fish.dx = 5;
