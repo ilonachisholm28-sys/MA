@@ -81,7 +81,7 @@ public class BasicGameApp implements Runnable {
 
         System.out.println(fish.dx);
         fish.dx = 5;
-        RandDy = (int) (Math.random() * 10) + 1;
+        RandDy = (int) (Math.random() * 10) +1;
         bubble.dy = RandDy;
         fish = new Fish(200, 500);
         shark.dy = RandDy;
