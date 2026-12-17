@@ -85,6 +85,7 @@ public class BasicGameApp implements Runnable {
         bubble.dy = RandDy;
         fish = new Fish(200, 500);
         shark.dy = RandDy;
+        System.out.println(shark.dy);
 
     }// BasicGameApp()
 
